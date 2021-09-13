@@ -20,7 +20,6 @@ cd ExaMPM
 mkdir build
 cd build
 cmake \
-  -D CMAKE_CXX_STANDARD=11 \
   -D CMAKE_BUILD_TYPE="Debug" \
   -D CMAKE_PREFIX_PATH="$CABANA_INSTALL;$SILO_INSTALL" \
   -D CMAKE_INSTALL_PREFIX=install \
