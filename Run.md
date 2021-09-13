@@ -15,4 +15,5 @@ This will run the second example with the `Kokkos::Cuda` backend for 100 time st
 - 1e6 mesh cells
 - 8 particles per cell
 - 768,000 total particles
+
 This problems simulates an initially static water column which only partially fills the domain with [0,0.4] in X, [0,0.6] in Z, and the entire Y domain filled, that then flows and eventually rests at the bottom of the domain in Z.
