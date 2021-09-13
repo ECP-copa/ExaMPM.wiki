@@ -7,7 +7,7 @@
 |Cabana     | 0.4+    | Yes      | Portable particle algorithms/data structures
 |Silo       | 4.10.2  | Yes      | Visualization
 
-These dependencies are available on many systems. The Cabana wiki also has [build instructions for both Kokkos and Cabana](https://github.com/ECP-copa/Cabana/wiki/Build-Instructions).
+These dependencies are available on many systems. The Cabana wiki also has [build instructions for both Kokkos and Cabana](https://github.com/ECP-copa/Cabana/wiki/Build-Instructions). ExaMPM can use most available Kokkos parallel backends (set at runtime).
 
 ## Build
 
