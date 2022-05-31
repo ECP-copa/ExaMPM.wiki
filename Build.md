@@ -23,7 +23,8 @@ Alternatively, Kokkos can be built locally, followed by Cabana:
 https://github.com/ECP-copa/Cabana/wiki/Build-Instructions
 
 Build instructions are available for both CPU and GPU. Note that Cabana must be
-compiled with Cajita enabled and with MPI and Silo support.
+compiled with Cajita enabled and with MPI support. If Silo is not enabled in Cabana
+no particle output will be created.
 
 
 ## Build
