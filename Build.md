@@ -1,27 +1,45 @@
 ## Dependencies
+ExaMPM has the following dependencies:
 
 |Dependency | Version | Required | Details|
 |---------- | ------- |--------  |------- |
-|CMake      | 3.12+   | Yes      | Build system
-|Kokkos     | 3.2+    | Yes      | Portable on-node parallelism
-|Cabana     | 0.4+    | Yes      | Portable particle algorithms/data structures
-|Silo       | 4.10.2  | Yes      | Visualization
+|CMake      | 3.16+   | Yes      | Build system
+|MPI        | GPU-Aware if CUDA/HIP enabled | Yes | Message Passing Interface
+|Kokkos     | 3.2.0+  | Yes      | Performance portable on-node parallelism
+|Cabana     | 0.5.0+  | Yes      | Performance portable particle algorithms
+|CUDA       | 10+     | No       | Programming model for NVIDIA GPUs
+|HIP        | 4.5+    | No       | Programming model for AMD GPUs
 
-These dependencies are available on many systems. The Cabana wiki also has [build instructions for both Kokkos and Cabana](https://github.com/ECP-copa/Cabana/wiki/Build-Instructions). ExaMPM can use most available Kokkos parallel backends (set at runtime).
+The underlying parallel programming models are available on most systems, as is
+CMake. Those must be installed first, if not available. Kokkos and Cabana are
+available on some systems or can be installed with `spack` (see
+https://spack.readthedocs.io/en/latest/getting_started.html):
+
+```
+spack install cabana
+```
+
+Alternatively, Kokkos can be built locally, followed by Cabana:
+https://github.com/ECP-copa/Cabana/wiki/Build-Instructions
+
+Build instructions are available for both CPU and GPU. Note that Cabana must be
+compiled with Cajita enabled and with MPI and Silo support.
+
 
 ## Build
 
-Once the required dependencies are built ExaMPM can be built using CMake:
+Once the required dependencies are built ExaMPM can be built using CMake. 
+ExaMPM will build with most available Kokkos parallel backends (with one chosen at runtime).
+
 ```
 export CABANA_INSTALL=~/Cabana/build/install
-export SILO_INSTALL=~/Silo/build/install
 
 cd ExaMPM
 mkdir build
 cd build
 cmake \
   -D CMAKE_BUILD_TYPE="Debug" \
-  -D CMAKE_PREFIX_PATH="$CABANA_INSTALL;$SILO_INSTALL" \
+  -D CMAKE_PREFIX_PATH="$CABANA_INSTALL" \
   -D CMAKE_INSTALL_PREFIX=install \
   .. ;
 make install
