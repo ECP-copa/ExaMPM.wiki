@@ -14,3 +14,8 @@ As an example (running from wherever the code was installed):
 This will run the second example with the `Kokkos::Serial` backend for 1000 time steps for a small (50,000 particle) system. 
 
 This problems simulates an initially static water column which only partially fills the domain with [0,0.4] in X, [0,0.6] in Z, and the entire Y domain filled, that then flows and eventually rests at the bottom of the domain in Z.
+
+ExaMPM can also be run with MPI (where the serial here only refers to the threaded parallelism):
+```
+mpirun -n 4 ./DamBreak 0.05 2 0 0.001 1.0 50 serial
+```
